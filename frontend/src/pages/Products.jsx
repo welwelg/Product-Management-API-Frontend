@@ -5,13 +5,12 @@ import { Container, Typography, List, ListItem, ListItemText, TextField, Button,
 export default function Products() {
     const [products, setProducts] = useState([]);
     const [newProduct, setNewProduct] = useState({ name: '', price: '', stock: '' });
-    
-    // 1. The Trigger: A simple counter that forces the Effect to re-run
+   
     const [refreshTrigger, setRefreshTrigger] = useState(0);
 
-    // 2. The Logic: Defined strictly INSIDE useEffect
+    
     useEffect(() => {
-        // We define the async logic here so it's isolated
+        
         const loadProducts = async () => {
             try {
                 const res = await api.get('/products');
@@ -22,14 +21,13 @@ export default function Products() {
         };
 
         loadProducts();
-    }, [refreshTrigger]); // 3. The Dependency: Only runs on mount OR when trigger changes
-
+    }, [refreshTrigger]); 
     const handleAdd = async (e) => {
         e.preventDefault();
         try {
             await api.post('/products', newProduct);
             
-            // 4. The Action: Instead of calling a function, we just flip the switch
+            
             setRefreshTrigger(prev => prev + 1); 
             
             setNewProduct({ name: '', price: '', stock: '' });
